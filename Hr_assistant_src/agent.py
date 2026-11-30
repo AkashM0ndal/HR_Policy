@@ -2,13 +2,21 @@
 
 from langchain.agents import create_agent
 from Hr_assistant_src import config 
+from Hr_assistant_src.logger import get_logger
+
+logger= get_logger(__name__)
 
 def create_hr_agent(llm, tools):
     """Return a Langchin agent that can 
     call our tools to answer questions."""
-    return create_agent(model= llm, 
+    logger.info("Creating HR agent with %d tool(s)", len(tools))
+
+    agent= create_agent(model= llm, 
                         tools= tools, 
                         system_prompt= config.SYSTEM_PROMPT)
+    logger.info("HR agent Ready.")
+    return agent
+
 
 
 

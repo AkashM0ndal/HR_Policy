@@ -29,5 +29,5 @@ faiss-cpu
 streamlit
 
 
-
+langsmith
 

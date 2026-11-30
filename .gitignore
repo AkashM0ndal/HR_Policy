@@ -9,3 +9,7 @@ pyproject.toml
 Data/faiss_index/
 
 .streamlit/secrets.toml
+Hr_assistant_src\__pycache__
+
+
+logs

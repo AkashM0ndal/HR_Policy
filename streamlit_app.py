@@ -4,6 +4,11 @@ Run with: streamlit run app.py"""
 
 import streamlit as st
 from Hr_assistant_src.pipeline import ask, build_hr_assistant
+from Hr_assistant_src.logger import get_logger
+
+
+logger= get_logger(__name__)
+
 
 groq_api_key = st.secrets["GROQ_API_KEY"]
 
@@ -34,6 +39,7 @@ for message in st.session_state.messages:
 question = st.chat_input("Ask a question about HR Policy...")
 
 if question:
+    logger.info("=== Streamlit run: new question recieved ===")
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)

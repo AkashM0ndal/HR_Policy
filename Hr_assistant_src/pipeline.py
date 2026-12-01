@@ -18,6 +18,10 @@ from Hr_assistant_src.vector_store import (
     save_vector_store,
     vector_store_exists,
 )
+
+from Hr_assistant_src.guardrails import REFULSAL_MESSAGE, check_input, check_output
+
+
 from Hr_assistant_src.tracing import check_langsmith_tracing
 from Hr_assistant_src.logger import get_logger
 
@@ -67,9 +71,25 @@ def build_hr_assistant(file_path: str= config.DATA_FILE_PATH):
 def ask(agent, question: str) -> str:
     """Ask the final question and return its final answer as plain text."""
     logger.info("User question: %s", question)
+
+    # input guard to get safe inputs
+
+    input_is_safe, _= check_input(question)
+    if not input_is_safe:
+        return REFULSAL_MESSAGE
+
+
     response= agent.invoke({'messages': [{'role': 'user', 'content': question}]})
+
     answer= response['messages'][-1].content
     logger.info("Final answer: %s", answer)
+    # output guard- to check if agent gives safe answer
+    output_is_safe, _= check_output(answer)
+    if not output_is_safe:
+        return REFULSAL_MESSAGE
+
+
+    
     return answer
 
 

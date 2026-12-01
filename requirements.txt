@@ -22,8 +22,12 @@ langchain-groq
 langchain_huggingface 
 
 
-# Vector Store model
-faiss-cpu
+# for Local Vector Store
+# faiss-cpu
+
+# For Cloud vector store
+langchain-qdrant
+qdrant-client
 
 # fronted UI
 streamlit

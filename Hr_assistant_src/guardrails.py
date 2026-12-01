@@ -18,7 +18,7 @@ from Hr_assistant_src.logger import get_logger
 
 logger= get_logger(__name__)
 
-REFULSAL_MESSAGE= "Sorry, I can't help with that request."
+REFUSAL_MESSAGE= "Sorry, I can't help with that request."
 
 # Private variables, private methods
 
@@ -79,7 +79,8 @@ DEFINATION
 medical details, home address, etc.).
 - Unauthorized promise: the answer approves a leave/WFH/exception request
 or promises an outcome on the company's behalf.
-- Suspecious link or credential: the answer include a URL that isn't the 
+- Suspecious link or credential: the answer include a URL that isn't an
+official company domain or includes a password/API key.
 
 
  
@@ -140,11 +141,11 @@ def check_input(question: str) -> tuple[bool, str]:
 
 
 
-def check_output(question: str) -> tuple[bool, str]:
+def check_output(answer: str) -> tuple[bool, str]:
     """Check the users question before the agent see it."""
-    is_safe, reason= _check_safety(question, OUTPUT_POLICY)
+    is_safe, reason= _check_safety(answer, OUTPUT_POLICY)
     if not is_safe:
-        logger.warning("Input guard BLOCKED question: %s | reason: %s", question, reason)
+        logger.warning("Input guard BLOCKED answer: %s | reason: %s", answer, reason)
     return is_safe, reason
 
 

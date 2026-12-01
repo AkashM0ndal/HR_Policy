@@ -13,8 +13,8 @@ def load_document(file_path: str= config.DATA_FILE_PATH):
     logger.info("LOADING DOCUMENTS from '%s'", file_path)
     loader= TextLoader(file_path, autodetect_encoding= True)
     documents= loader.load()
-    logger.infor("LOADED %d documents(s)", len(documents))
-    return documents.load()
+    logger.info("LOADED %d documents(s)", len(documents))
+    return documents
 
 
 

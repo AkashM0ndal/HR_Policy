@@ -19,7 +19,7 @@ GUARD_MODEL_NAME= 'openai/gpt-oss-safeguard-20b'
 
 LANGSMITH_TRACING= os.getenv("LANGSMITH_TRACING", "false")
 LANGSMITH_ENDPOINT= os.getenv("LANGSMITH_ENDPOINT")
-LANGSMITH_API_KEY= os.getenv("LANGCHAIN_API_KEY")
+LANGSMITH_API_KEY= os.getenv("LANGSMITH_API_KEY")
 LANGSMITH_PROJECT= os.getenv("LANGSMITH_PROJECT")
 
 
@@ -29,9 +29,11 @@ LANGSMITH_PROJECT= os.getenv("LANGSMITH_PROJECT")
 
 DATA_FILE_PATH= os.path.join('Data', 'Policy.txt')
 
-# Vector Store path
+# Vectordb Store path
 
-VECTOR_STORE_PATH= os.path.join('Data', 'faiss_index')
+QDRANT_URL= os.getenv("QDRANT_URL")
+QDRANT_API_KEY= os.getenv("QDRANT_API_KEY")
+QDRANT_COLLECTION_NAME= os.getenv("QDRANT_COLLECTION_NAME", "Skyy")
 
 
 ## Models

@@ -13,3 +13,5 @@ Hr_assistant_src\__pycache__
 
 
 logs
+
+Hr_assistant_src\local_vectorstore.py

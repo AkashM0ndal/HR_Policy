@@ -1,5 +1,6 @@
 COMPANY HR POLICY HANDBOOK
-Sky Company Pvt. Ltd.  - Employee Handbook (Demo Document)
+company name = Sky Company Pvt. Ltd.
+Sky Company Pvt. Ltd.  - Employee Handbook
 
 1. LEAVE POLICY
 All full-time employees are entitled to 20 days of paid annual leave per calendar year.

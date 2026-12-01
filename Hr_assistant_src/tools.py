@@ -15,7 +15,7 @@ def create_search_tool(retriever):
         probation, notice period, reimbursement, code of conduct, holidays, or exit process."""
         logger.info("Search_Hr_Policy called with query: %s", question)
         matching_chunks= retriever.invoke(question)
-        logger.infor("Found %d matching chunk(s)", len(matching_chunks))
+        logger.info("Found %d matching chunk(s)", len(matching_chunks))
         return '\n\n'.join(chunk.page_content for chunk in matching_chunks)
 
     return search_hr_policy

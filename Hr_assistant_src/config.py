@@ -11,6 +11,16 @@ GROQ_API_KEY= os.getenv('GROQ_API_KEY')
 JINA_API_KEY= os.getenv('JINA_API_KEY')
 
 
+# Tracing
+
+LANGSMITH_TRACING= os.getenv("LANGSMITH_TRACING", "false")
+LANGSMITH_ENDPOINT= os.getenv("LANGSMITH_ENDPOINT")
+LANGSMITH_API_KEY= os.getenv("LANGCHAIN_API_KEY")
+LANGSMITH_PROJECT= os.getenv("LANGSMITH_PROJECT")
+
+
+
+
 ## Define Path - DATA / VECTOR STORE
 
 DATA_FILE_PATH= os.path.join('Data', 'Policy.txt')

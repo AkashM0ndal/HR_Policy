@@ -31,9 +31,16 @@ DATA_FILE_PATH= os.path.join('Data', 'Policy.txt')
 
 # Vectordb Store path
 
+
+
 QDRANT_URL= os.getenv("QDRANT_URL")
 QDRANT_API_KEY= os.getenv("QDRANT_API_KEY")
 QDRANT_COLLECTION_NAME= os.getenv("QDRANT_COLLECTION_NAME", "Skyy")
+
+if not QDRANT_URL:
+    raise ValueError('Missing QDRANT_URL. Please add it to your secrets or .env file.')
+if not QDRANT_API_KEY:
+    raise ValueError('Missing QDRANT_API_KEY. Please add it to your secrets or .env file.')
 
 
 ## Models

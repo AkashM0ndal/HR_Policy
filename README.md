@@ -4,6 +4,8 @@
 
 The **HR Policy RAG Assistant** is a Retrieval-Augmented Generation (RAG) project built using Python, LangChain, FAISS, Jina Embeddings, and Groq LLM.
 
+**Live Link:** https://skyhrpolicy.streamlit.app/
+
 This project allows users to ask questions about HR policies and receive relevant answers based on the provided HR policy document.
 
 Instead of relying only on the LLM's internal knowledge, the system retrieves relevant information from the document and uses it as context to generate accurate, document-based responses.

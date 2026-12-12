@@ -20,6 +20,13 @@ st.title("🤖HR Policy Assistant")
 st.caption("Ask me anything about the company HR Policy document.")
 
 
+# file uploader
+df = st.file_uploader(label= "Upload your document:",
+                 type= ['.txt'])
+
+
+
+
 @st.cache_resource(show_spinner="Setting up the assistant (only happens once)...")
 def get_agent():
     return build_hr_assistant()
@@ -45,7 +52,7 @@ if question:
         st.markdown(question)
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
+        with st.spinner("Fetching..."):
             answer = ask(agent, question)
         st.markdown(answer)
 

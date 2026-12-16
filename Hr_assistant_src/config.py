@@ -1,4 +1,4 @@
-""" All settings for teh app live here, in one place"""
+""" All settings for the app live here, in one place"""
 
 import os 
 from dotenv import load_dotenv
@@ -21,7 +21,6 @@ LANGSMITH_TRACING= os.getenv("LANGSMITH_TRACING", "false")
 LANGSMITH_ENDPOINT= os.getenv("LANGSMITH_ENDPOINT")
 LANGSMITH_API_KEY= os.getenv("LANGSMITH_API_KEY")
 LANGSMITH_PROJECT= os.getenv("LANGSMITH_PROJECT")
-
 
 
 

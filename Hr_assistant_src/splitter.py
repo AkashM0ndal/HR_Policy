@@ -1,4 +1,4 @@
-""" Step 2: Chop the documents inot small, searchable chunks."""
+""" Step 2: Chop the documents into small, searchable chunks."""
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from Hr_assistant_src import config

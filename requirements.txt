@@ -15,7 +15,7 @@ langchain-core
 langchain-community
 
 
-# 
+# LLM
 langchain-groq
 
 # Embedding Model 
